@@ -138,3 +138,9 @@
   .hg { order: 3; width: 100%; margin-top: 8px; }
   .hg a { flex: 1; justify-content: center; }
 }
+/* 바닥글 초대장 종류·많이 보는 글 */
+.site-foot .foot-kinds { gap: 4px 12px; margin-bottom: 10px; font-size: 12.5px; }
+.site-foot .foot-kinds b { color: var(--px-ink); width: 100%; text-align: center; }
+.g-kinds { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
+.g-kinds b { width: 100%; font-size: 14px; }
+.g-kinds .chip { font-size: 13px; padding: 5px 10px; text-decoration: none; }
