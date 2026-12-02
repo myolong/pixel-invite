@@ -10,7 +10,7 @@ import html, json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://gamechodae.co.kr/'
 NAME = '게임초대장'
-VER = '20261123b'
+VER = '20261202a'
 ADS = 'ca-pub-5781805498180631'
 KIND_NAMES = {
     'yearend': '연말 모임 초대장', 'newyear': '신년 모임 초대장', 'xmas': '크리스마스 파티 초대장',
@@ -80,6 +80,8 @@ def head(title, desc, url, depth, ld=None):
 def footer(depth):
     up = '../' * depth
     return f'''  <footer class="site-foot">
+    <nav class="foot-kinds"><b>초대장 만들기</b>{''.join(f'<a href="{up}kind.html?k={k}">{v}</a>' for k, v in KIND_NAMES.items())}</nav>
+    <nav class="foot-kinds"><b>많이 보는 글</b><a href="{up}guide/how-to-use.html">사용법</a><a href="{up}guide/wedding-invite-message.html">청첩장 인사말</a><a href="{up}guide/wedding-send-message.html">청첩장 보낼 때 인사말</a><a href="{up}guide/yearend-invite-message.html">송년회 초대 문구</a><a href="{up}guide/seollal-family-message.html">설날 가족 모임 안내</a><a href="{up}guide/split-bill-guide.html">모임비 N빵 정산</a></nav>
     <nav><a href="{up}about.html">사이트 소개</a><a href="{up}guide/">초대장 가이드</a><a href="{up}split.html">단톡방 정산기</a><a href="{up}privacy.html">개인정보처리방침</a><a href="{up}contact.html">문의</a></nav>
     <div class="other-game"><p>쉬는 시간에 한 판</p><div class="og-btns"><a href="https://nyangtrain.com/" target="_blank" rel="noopener"><img src="/assets/games/nyangtrain.svg" alt="" width="34" height="34"><span><b>냥이 꼬리기차</b></span></a><a href="https://myolong.github.io/haru/" target="_blank" rel="noopener"><img src="/assets/games/bungeo.svg" alt="" width="34" height="34"><span><b>붕어빵 사장님</b></span></a></div></div>
     <p>© 2026 {NAME}. 게임을 깨면 열리는 무료 모바일 초대장.</p>
@@ -117,7 +119,13 @@ def main():
       </aside>
 '''
         others = [o for o in guides if o is not g]
-        rel = [others[(i + k) % len(others)] for k in range(min(4, len(others)))]
+        same = [o for o in others if o.get('kind') == kind]
+        rest = [others[(i + k) % len(others)] for k in range(len(others))]
+        rel = []
+        for o in same + rest:
+            if o not in rel:
+                rel.append(o)
+        rel = rel[:5]
         rel_html = ''.join(f'<li><a href="{o["slug"]}.html">{html.escape(o["title"])}</a></li>' for o in rel)
         upd = f' · 수정 {g["updated"]}' if g.get('updated') else ''
         out = head(f"{g['title']} | {NAME}", g['desc'], url, 1, ld) + f'''  <main class="site guide-page">
@@ -135,6 +143,7 @@ def main():
     items = ''.join(f'<li><a href="{g["slug"]}.html"><b>{html.escape(g["title"])}</b><small>{html.escape(g["desc"])}</small></a></li>' for g in guides)
     out = head(f'초대장 가이드 - 모임 초대 문구·공지·회비 안내 예시 | {NAME}', '송년회·신년회·크리스마스·명절 모임·번개·결혼식 초대 문구와 모임 공지, 회비 안내, 참석 여부 받는 법을 예시와 함께 정리했어요.', f'{SITE}guide/', 1) + f'''  <main class="site guide-page">
     <section class="intro"><h1>초대장 가이드</h1><p>초대 문구 예시부터 공지·회비·참석 여부 받기까지, 모임 준비에 바로 쓰는 글을 모았어요.</p></section>
+    <nav class="g-kinds"><b>종류별 초대장 예시</b>{''.join(f'<a class="chip" href="../kind.html?k={k}">{v}</a>' for k, v in KIND_NAMES.items())}</nav>
     <ul class="g-list">{items}</ul>
   </main>
 ''' + footer(1) + '</body>\n</html>\n'
