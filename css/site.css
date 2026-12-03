@@ -144,3 +144,7 @@
 .g-kinds { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
 .g-kinds b { width: 100%; font-size: 14px; }
 .g-kinds .chip { font-size: 13px; padding: 5px 10px; text-decoration: none; }
+
+/* 글 맨 위 핵심 답 (AI 답변·검색 요약 인용용) */
+.g-answer { margin: 12px 0 18px; padding: 12px 14px; background: #fff; border: 1.5px solid var(--px-ink); border-left: 6px solid var(--px-accent); border-radius: 12px; font-size: 16px; line-height: 1.7; }
+.g-answer b { display: inline-block; margin-right: 6px; padding: 1px 8px; border-radius: 999px; background: var(--px-accent); color: #fff; font-size: 13px; vertical-align: 1px; }

@@ -10,7 +10,7 @@ import html, json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://gamechodae.co.kr/'
 NAME = '게임초대장'
-VER = '20261202a'
+VER = '20261203a'
 ADS = 'ca-pub-5781805498180631'
 KIND_NAMES = {
     'yearend': '연말 모임 초대장', 'newyear': '신년 모임 초대장', 'xmas': '크리스마스 파티 초대장',
@@ -58,7 +58,7 @@ def head(title, desc, url, depth, ld=None):
   <meta name="theme-color" content="#fff3f5">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/assets/icon/icon.svg" type="image/svg+xml">
-  <link rel="icon" href="/assets/icon/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="/assets/icon/icon-512.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/assets/icon/icon-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -92,6 +92,31 @@ def footer(depth):
 FOOTER_RE = re.compile(r'  <footer class="site-foot">.*?</footer>\n', re.S)
 
 
+def answer_box(text):
+    """글 맨 위 '핵심 답' 상자. AI 답변·검색 요약이 첫 문단을 가장 많이 인용하므로 답을 먼저 보여 준다."""
+    return f'      <p class="g-answer"><b>핵심 답</b>{html.escape(text)}</p>\n' if text else ''
+
+
+def llms_txt(guides):
+    """AI가 사이트 구성을 한 번에 파악하도록 돕는 /llms.txt (llmstxt.org 형식)."""
+    out = [f'# {NAME}', '', '> 받은 사람이 30초 안팎의 미니게임을 깨면 열리는 무료 모바일 초대장 만들기 사이트입니다. 송년회·신년회·크리스마스·설·추석 모임·번개·결혼식 초대장을 가입 없이 1~2분 만에 만들어 카카오톡 링크로 보내고, 회비 계좌·지도·참석 여부까지 한 링크에 담습니다.', '']
+    out += [
+        '- 초대장 종류 9가지, 미니게임 6가지(받기, 블록 쌓기, 물총 쏘기, 케이크 탑 쌓기, 두더지 톡톡, 문제 맞히기). 세 번 넘게 실패하면 쉬워지고, 결혼식 청첩장·결혼 알림장은 게임을 건너뛸 수 있습니다.',
+        '- 회원 가입과 이름·전화번호 수집이 없고, 초대장 내용은 링크 안에 담깁니다. 손님이 여는 초대장 화면에는 광고가 없습니다.',
+        '- 인용할 때는 해당 페이지 주소를 출처로 남겨 주세요. 문의: salimdict.help@gmail.com',
+        '',
+        '## 도구',
+        '',
+        f'- [초대장 만들기]({SITE}make.html): 종류 고르기 → 날짜·장소·인사말 → 캐릭터 꾸미기 → 게임 고르기 순서로 무료 모바일 초대장을 만듭니다.',
+        f'- [단톡방 정산기 · N빵 계산기]({SITE}split.html): 항목별로 나눌 사람과 낸 사람을 골라 술값·2차·택시비를 나누고, 최소 송금으로 누가 누구에게 보낼지 정리합니다. 서버 저장 없이 결과를 링크로 공유합니다.',
+    ]
+    out += [f'- [{v} 예시]({SITE}kind.html?k={k})' for k, v in KIND_NAMES.items()]
+    out += ['', '## 초대장 가이드', '']
+    out += [f"- [{g['title']}]({SITE}guide/{g['slug']}.html): {g.get('answer') or g['desc']}" for g in guides]
+    out += ['', '## 사이트 정보', '', f'- [사이트 소개]({SITE}about.html)', f'- [문의]({SITE}contact.html)', '']
+    return '\n'.join(out)
+
+
 def main():
     pages = read_src()
     guides = sorted([p for p in pages if p['type'] == 'guide'], key=lambda p: (p['order'], p['slug']))
@@ -103,6 +128,8 @@ def main():
               'datePublished': g['date'], 'dateModified': g.get('updated', g['date']), 'inLanguage': 'ko',
               'author': {'@type': 'Organization', 'name': NAME}, 'publisher': {'@type': 'Organization', 'name': NAME},
               'mainEntityOfPage': url}
+        if g.get('answer'):
+            ld['abstract'] = g['answer']
         kind = g.get('kind')
         cta = ''
         if kind == 'split':
@@ -133,7 +160,7 @@ def main():
     <article class="guide">
       <h1>{html.escape(g['title'])}</h1>
       <p class="g-date">작성 {g['date']}{upd}</p>
-{g['body']}
+{answer_box(g.get('answer'))}{g['body']}
 {cta}    </article>
     <section class="g-rel"><h2>함께 보면 좋은 글</h2><ul>{rel_html}</ul></section>
   </main>
@@ -148,10 +175,16 @@ def main():
   </main>
 ''' + footer(1) + '</body>\n</html>\n'
     open(os.path.join(ROOT, 'guide', 'index.html'), 'w', encoding='utf-8').write(out)
+    open(os.path.join(ROOT, 'llms.txt'), 'w', encoding='utf-8').write(llms_txt(guides))
     # 소개·개인정보·문의
     for p in [p for p in pages if p['type'] == 'page']:
         url = f"{SITE}{p['slug']}.html"
-        out = head(f"{p['title']} | {NAME}", p['desc'], url, 0) + f'''  <main class="site guide-page">
+        pld = None
+        if p['slug'] == 'about':
+            pld = {'@context': 'https://schema.org', '@type': 'AboutPage', 'name': p['title'], 'url': url, 'inLanguage': 'ko',
+                   'about': {'@type': 'Organization', '@id': SITE + '#org', 'name': NAME, 'url': SITE,
+                             'logo': SITE + 'assets/icon/icon-512.png', 'email': 'salimdict.help@gmail.com'}}
+        out = head(f"{p['title']} | {NAME}", p['desc'], url, 0, pld) + f'''  <main class="site guide-page">
     <article class="guide">
       <h1>{html.escape(p['title'])}</h1>
 {p['body']}
