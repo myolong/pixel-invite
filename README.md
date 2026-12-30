@@ -11,6 +11,12 @@
 - `invite.html?c=<이름>` 청첩장 화면. `invites/<이름>.json`의 내용을 읽어서 보여줘요.
 - 샘플: `invite.html?c=sample`
 
+## 마음 뽑기
+
+- `maeum.html` 뽑기 기계, 인형 모으기, 카드·선물 뽑기통 만들기. 그림체가 달라서 `css/maeum.css`, `js/maeum.js`만 쓰고 초대장 css는 불러오지 않아요.
+- `maeum-card.html?s=`(캡슐 받기), `maeum-gift.html?s=`(하루 하나씩 뽑는 뽑기통 받기)는 `maeum.html`로 만든 파일이에요. 고친 뒤 `node tools/make-maeum.js`, 미리보기 그림까지 바꾸려면 `--og`를 붙여요.
+- 링크는 초대장과 같은 짧은 링크 표(`links`)를 써요. 저장이 안 되면 `?d=` 긴 링크로 나가요. 뽑은 날짜는 받은 사람 기기에만 남아요. 광고 코드는 넣지 않았어요.
+
 ## 구성
 
 - `js/characters.js` 신랑·신부 픽셀 캐릭터(머리 모양·색·옷·안경·베일 조합)

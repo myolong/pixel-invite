@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <!-- tools/make-maeum.js가 maeum.html로 만든 파일. 직접 고치지 마세요. -->
+  <meta name="robots" content="noindex">
+  <title>캡슐이 하나 도착했어요 - 마음 뽑기</title>
+  <meta name="description" content="눌러서 열어 보세요. 안에 쪽지가 들어 있어요">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="마음 뽑기">
+  <meta property="og:title" content="캡슐이 하나 도착했어요">
+  <meta property="og:description" content="눌러서 열어 보세요. 안에 쪽지가 들어 있어요">
+  <meta property="og:image" content="https://gamechodae.co.kr/assets/og/maeum-card.png?v=1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/icon/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/icon/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nanum+Pen+Script&display=swap">
+  <link rel="stylesheet" href="css/maeum.css?v=20261230a">
+</head>
+<body data-page="card">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter>
+<filter id="cray" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="9" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -7 4.7" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="c"/><feDisplacementMap in="c" in2="n" scale="6"/></filter>
+</defs></svg>
+<main>
+<section id="home" hidden>
+ <h1>마음 뽑기</h1>
+ <div id="m1" style="width:100%"></div>
+ <h2 id="hint" style="font-size:27px" aria-live="polite">손잡이를 돌려 보세요</h2>
+ <p class="soft" id="hint2">오늘 할 작은 다정함이 나와요</p>
+ <button class="link" id="wait" hidden></button>
+ <div class="row push"><button class="link" id="goShelf"></button><button class="link" id="goGift">선물 뽑기통 만들기</button><button class="link" id="snd"></button></div>
+</section>
+<section id="result" hidden>
+ <button class="link back" data-go="home">뽑기 기계로</button>
+ <div id="stage" style="width:100%"></div>
+ <h2 id="mission"></h2><p class="soft" id="state" aria-live="polite"></p>
+ <button class="big" id="done" data-c="red">했어요</button>
+ <button class="link" id="later">하고 올게요</button><button class="link" id="again">다른 걸로 뽑기</button>
+ <button class="big" id="card" data-c="yel">카드 쓰기</button>
+ <button class="link" id="more">한 번 더 뽑기</button>
+</section>
+<section id="cardv" hidden>
+ <button class="link back" data-go="result">돌아가기</button>
+ <h2 id="cardT"></h2><p class="soft">캡슐에 넣을 말을 적어 주세요</p>
+ <label for="cardMsg">쪽지</label><textarea id="cardMsg" maxlength="120" rows="4"></textarea>
+ <label for="cardFrom">보내는 사람</label><input id="cardFrom" maxlength="12" placeholder="이름이나 별명" autocomplete="nickname">
+ <button class="big" id="cardMake" data-c="yel" style="margin-top:22px">보낼 링크 만들기</button>
+ <button class="link" id="cardSee">받는 화면 미리 보기</button>
+</section>
+<section id="recv" hidden>
+ <button class="link back" data-go="cardv">카드 고치기</button>
+ <h2 id="recvT"></h2><div id="stage2" style="width:100%"></div>
+ <p class="soft" id="recvHint">캡슐을 눌러 열어 보세요</p>
+ <div class="paper" id="recvMsg" hidden></div>
+ <button class="big" id="recvTry" data-c="red" hidden>나도 뽑아 보기</button>
+</section>
+<section id="shelf" hidden>
+ <button class="link back" data-go="home">뽑기 기계로</button>
+ <h2 id="shelfT"></h2><div class="shelf" id="shelfG"></div><div class="info" id="info" aria-live="polite"><p class="soft">인형을 누르면 언제 만났는지 볼 수 있어요</p></div>
+</section>
+<section id="gift" hidden>
+ <button class="link back" data-go="home">뽑기 기계로</button>
+ <h2>선물 뽑기통 만들기</h2><p class="soft">쪽지를 채워 보내면 하루에 하나씩 뽑아요</p>
+ <div class="two"><div><label for="gTo">받는 사람</label><input id="gTo" maxlength="10" placeholder="민수" autocomplete="off"></div><div><label for="gFrom">보내는 사람</label><input id="gFrom" maxlength="10" placeholder="지민" autocomplete="nickname"></div></div>
+ <label for="gKind">어떤 날인가요</label><select id="gKind"></select>
+ <p class="soft" style="align-self:flex-start">예시를 고쳐 쓰셔도 돼요</p>
+ <div id="notes" style="width:100%"></div>
+ <button class="link" id="addN">쪽지 하나 더</button>
+ <button class="big" id="gMake" data-c="blue">보낼 링크 만들기</button>
+ <button class="link" id="gSee">받는 화면 미리 보기</button>
+</section>
+<section id="gopen" hidden>
+ <button class="link back" data-go="gift">쪽지 고치기</button>
+ <h2 id="gT"></h2><div id="m2" style="width:100%"></div>
+ <h2 id="gHint" style="font-size:26px" aria-live="polite"></h2>
+ <svg id="gPal" viewBox="-70 -60 140 108" width="150" aria-hidden="true" hidden></svg><div class="paper" id="gNote" hidden></div>
+ <p class="soft" id="gLeft"></p>
+ <button class="big" id="gNext" data-c="yel" hidden>다음 날 미리 보기</button>
+ <ul class="got" id="gGot" hidden></ul>
+</section>
+<section id="sent" hidden>
+ <button class="link back" id="sentBack">돌아가기</button>
+ <svg id="sentPic" viewBox="-70 -62 140 112" width="190" aria-hidden="true"></svg>
+ <h2 id="sentT" aria-live="polite"></h2><p class="soft" id="sentD"></p>
+ <p class="url" id="url" hidden></p>
+ <button class="big" id="share" data-c="yel" hidden>카톡으로 보내기</button>
+ <button class="link" id="copy" hidden>링크 복사하기</button>
+ <button class="link" id="retry" hidden>다시 만들기</button>
+ <button class="link" id="sentHome">뽑기 기계로</button>
+</section>
+<section id="load" hidden>
+ <h2 id="loadT" class="push">캡슐을 꺼내고 있어요</h2><p class="soft" id="loadD"></p>
+ <button class="big" id="loadRetry" data-c="yel" hidden>다시 열어 보기</button>
+ <a class="push" id="loadHome" href="maeum.html" hidden>마음 뽑기 구경하기</a>
+</section>
+</main>
+<footer class="foot"><nav><a href="index.html">게임초대장</a><a href="privacy.html">개인정보처리방침</a><a href="contact.html">문의</a></nav></footer>
+<script src="js/invite-code.js?v=20261203a"></script>
+<script src="js/rsvp.js?v=20261203a"></script>
+<script src="js/maeum.js?v=20261230a"></script>
+</body>
+</html>

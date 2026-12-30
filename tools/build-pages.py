@@ -110,6 +110,7 @@ def llms_txt(guides):
         f'- [초대장 만들기]({SITE}make.html): 종류 고르기 → 날짜·장소·인사말 → 캐릭터 꾸미기 → 게임 고르기 순서로 무료 모바일 초대장을 만듭니다.',
         f'- [단톡방 정산기 · N빵 계산기]({SITE}split.html): 항목별로 나눌 사람과 낸 사람을 골라 술값·2차·택시비를 나누고, 최소 송금으로 누가 누구에게 보낼지 정리합니다. 서버 저장 없이 결과를 링크로 공유합니다.',
     ]
+    out.insert(-1 if out[-1] == '' else len(out), f'- [마음 뽑기]({SITE}maeum.html): 손잡이를 돌려 오늘 할 작은 다정함을 뽑고, 쪽지를 캡슐이나 하루 하나씩 뽑는 선물 뽑기통에 담아 링크로 보내는 무료 놀이입니다.')
     out += [f'- [{v} 예시]({SITE}kind.html?k={k})' for k, v in KIND_NAMES.items()]
     out += ['', '## 초대장 가이드', '']
     out += [f"- [{g['title']}]({SITE}guide/{g['slug']}.html): {g.get('answer') or g['desc']}" for g in guides]
