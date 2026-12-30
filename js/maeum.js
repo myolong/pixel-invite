@@ -146,7 +146,11 @@ async function make(x,back){
  $('url').textContent=link;say('카톡으로 보내기');$('url').hidden=$('share').hidden=false;chime();
 }
 const say=t=>{$('share').firstChild.data=t;$('share').style.fontSize=t.length>10?'20px':''};
-$('share').onclick=()=>{const no=()=>say('위 주소를 길게 눌러 복사하세요');try{navigator.clipboard.writeText(link).then(()=>say('복사했어요~ 카톡에 붙여 넣으세요'),no)}catch{no()}};
+/* 클립보드 권한을 막는 브라우저(앱 안 브라우저 등)에서는 예전 복사 방식을 쓰고, 그것도 안 되면 주소를 선택해 준다 */
+function oldCopy(t){const a=document.createElement('textarea');a.value=t;a.readOnly=true;a.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';document.body.append(a);a.focus({preventScroll:true});a.select();a.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();$('share').focus({preventScroll:true});return ok}
+$('share').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(link);ok=true}catch{ok=oldCopy(link)}
+ if(ok)return say('복사했어요~ 카톡에 붙여 넣으세요');
+ getSelection().selectAllChildren($('url'));say(matchMedia('(pointer:coarse)').matches?'위 주소를 길게 눌러 복사하세요':'Ctrl+C를 누르면 복사돼요')};
 $('retry').onclick=()=>make(job.x,job.back);$('sentBack').onclick=()=>show(job.back);$('sentHome').onclick=()=>show('home');
 
 /* 모은 인형 */
