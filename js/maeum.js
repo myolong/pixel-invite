@@ -134,7 +134,7 @@ async function make(x,back){
  job={x,back};const mine=job;link='';show('sent');
  $('sentPic').innerHTML=x.t=='card'?`<g transform="scale(1.5)">${`<g filter="url(#wob)">${capB(32,CS[x.c])}</g>`}</g>`:doll('egg',true);
  $('sentT').textContent=x.t=='card'?'캡슐에 쪽지를 넣고 있어요':'뽑기통을 채우고 있어요';$('sentD').textContent='';
- for(const i of['url','share','copy','retry'])$(i).hidden=true;
+ for(const i of['url','share','retry'])$(i).hidden=true;
  try{
   const code=await InviteCode.encode(x);let id=memo[code];
   if(!id&&window.ShortLink&&ShortLink.enabled)try{id=memo[code]=await ShortLink.put(code)}catch{}
@@ -143,11 +143,10 @@ async function make(x,back){
  }catch{if(job!=mine)return;$('sentT').textContent='링크를 만들지 못했어요';$('sentD').textContent='인터넷 연결을 확인하고 다시 눌러 주세요';$('retry').hidden=false;return}
  $('sentT').textContent=x.t=='card'?'캡슐을 보낼 준비가 됐어요':'뽑기통을 보낼 준비가 됐어요';
  $('sentD').textContent=x.t=='card'?'받는 사람은 링크를 눌러 바로 열어요':'링크 하나로 하루에 하나씩 뽑아요';
- $('url').textContent=link;$('copy').textContent='링크 복사하기';$('url').hidden=$('copy').hidden=false;$('share').hidden=!navigator.share;chime();
+ $('url').textContent=link;say('카톡으로 보내기');$('url').hidden=$('share').hidden=false;chime();
 }
-const sayFor=x=>x.t=='card'?(x.f?`${x.f} 님이 캡슐을 보냈어요`:'캡슐이 하나 도착했어요'):`${x.from||'누군가'} 님이 뽑기통을 채워 보냈어요`;
-$('share').onclick=async()=>{try{await navigator.share({title:'마음 뽑기',text:sayFor(job.x),url:link})}catch(e){if(e.name!='AbortError')$('copy').click()}};
-$('copy').onclick=()=>{const no=()=>$('copy').textContent='위 주소를 길게 눌러 복사해 주세요';try{navigator.clipboard.writeText(link).then(()=>$('copy').textContent='복사했어요. 카톡에 붙여 넣으세요',no)}catch{no()}};
+const say=t=>{$('share').firstChild.data=t;$('share').style.fontSize=t.length>10?'20px':''};
+$('share').onclick=()=>{const no=()=>say('위 주소를 길게 눌러 복사하세요');try{navigator.clipboard.writeText(link).then(()=>say('복사했어요~ 카톡에 붙여 넣으세요'),no)}catch{no()}};
 $('retry').onclick=()=>make(job.x,job.back);$('sentBack').onclick=()=>show(job.back);$('sentHome').onclick=()=>show('home');
 
 /* 모은 인형 */
