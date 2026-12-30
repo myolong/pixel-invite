@@ -41,6 +41,10 @@
 - `assets/shots/<종류>-1~3.jpg` 종류 페이지의 오프닝·게임·초대장 화면 캡처
 - 다시 만들기: 저장소 폴더에서 `python3 -m http.server 8765`를 켜고 `node tools/make-examples.js` (`tools/photo-gen.js`가 장면을 그림)
 
+## 링크 자동 점검
+
+`.github/workflows/link-check.yml`이 매일 아침 9시 17분쯤 짧은 링크·참석 명단·사이트를 확인해요. 안 되면 이슈를 열어 메일로 알리고, 다시 되면 닫아요. 점검용 캡슐(`NByIj1hs`)은 지우지 마세요. 저장소에 60일 동안 변경이 없으면 GitHub가 예약 실행을 끄니, 그때는 Actions 탭에서 다시 켜요.
+
 ## 카톡 미리보기
 
 - 초대장 링크는 종류별 입구 `invite-<종류>.html`로 나가요. 내용은 `invite.html`과 같고, 카톡·문자 미리보기용 제목("결혼식 청첩장" 등)과 그림(`assets/og/<종류>.png`)만 달라요.
