@@ -72,7 +72,7 @@ def head(title, desc, url, depth, ld=None):
   <header class="mk-head">
     <a class="mk-home" href="{up}index.html">{NAME}</a>
     <nav class="mk-nav"><a href="{up}guide/">초대장 가이드</a><a href="{up}make.html">만들기</a></nav>
-    <div class="hg"><a href="https://nyangtrain.com/" target="_blank" rel="noopener"><img src="/assets/games/nyangtrain.svg" alt="" width="24" height="24">냥이 꼬리기차</a><a href="https://myolong.github.io/haru/" target="_blank" rel="noopener"><img src="/assets/games/bungeo.svg" alt="" width="24" height="24">붕어빵 사장님</a></div>
+    <div class="hg"><a href="https://nyangtrain.com/" target="_blank" rel="noopener"><img src="/assets/games/nyangtrain.svg" alt="" width="24" height="24">냥이 꼬리기차</a><a href="https://myolong.github.io/haru/" target="_blank" rel="noopener"><img src="/assets/games/bungeo.svg" alt="" width="24" height="24">붕어빵 사장님</a><a href="https://myolong.github.io/parking/" target="_blank" rel="noopener"><img src="/assets/games/parking.svg" alt="" width="24" height="24">주차의 신</a></div>
   </header>
 '''
 
@@ -83,7 +83,7 @@ def footer(depth):
     <nav class="foot-kinds"><b>초대장 만들기</b>{''.join(f'<a href="{up}kind.html?k={k}">{v}</a>' for k, v in KIND_NAMES.items())}</nav>
     <nav class="foot-kinds"><b>많이 보는 글</b><a href="{up}guide/how-to-use.html">사용법</a><a href="{up}guide/wedding-invite-message.html">청첩장 인사말</a><a href="{up}guide/wedding-send-message.html">청첩장 보낼 때 인사말</a><a href="{up}guide/yearend-invite-message.html">송년회 초대 문구</a><a href="{up}guide/seollal-family-message.html">설날 가족 모임 안내</a><a href="{up}guide/split-bill-guide.html">모임비 N빵 정산</a></nav>
     <nav><a href="{up}about.html">사이트 소개</a><a href="{up}guide/">초대장 가이드</a><a href="{up}split.html">단톡방 정산기</a><a href="{up}privacy.html">개인정보처리방침</a><a href="{up}contact.html">문의</a></nav>
-    <div class="other-game"><p>쉬는 시간에 한 판</p><div class="og-btns"><a href="https://nyangtrain.com/" target="_blank" rel="noopener"><img src="/assets/games/nyangtrain.svg" alt="" width="34" height="34"><span><b>냥이 꼬리기차</b></span></a><a href="https://myolong.github.io/haru/" target="_blank" rel="noopener"><img src="/assets/games/bungeo.svg" alt="" width="34" height="34"><span><b>붕어빵 사장님</b></span></a></div></div>
+    <div class="other-game"><p>쉬는 시간에 한 판</p><div class="og-btns"><a href="https://nyangtrain.com/" target="_blank" rel="noopener"><img src="/assets/games/nyangtrain.svg" alt="" width="34" height="34"><span><b>냥이 꼬리기차</b></span></a><a href="https://myolong.github.io/haru/" target="_blank" rel="noopener"><img src="/assets/games/bungeo.svg" alt="" width="34" height="34"><span><b>붕어빵 사장님</b></span></a><a href="https://myolong.github.io/parking/" target="_blank" rel="noopener"><img src="/assets/games/parking.svg" alt="" width="34" height="34"><span><b>주차의 신</b></span></a></div></div>
     <p>© 2026 {NAME}. 게임을 깨면 열리는 무료 모바일 초대장.</p>
   </footer>
 '''
