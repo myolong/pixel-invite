@@ -1,0 +1,49 @@
+name: 짧은 링크 점검
+
+# 매일 아침 9시 17분쯤(한국 시간) 짧은 링크·참석 명단·사이트가 되는지 확인한다.
+# 안 되면 이슈를 열어 저장소 주인에게 알리고, 다시 되면 이슈를 닫는다.
+on:
+  schedule:
+    - cron: "17 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: link-check
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: 점검
+        id: check
+        run: |
+          set -o pipefail
+          python3 .github/scripts/check_links.py | tee result.txt
+      - name: 이상이 있으면 이슈로 알리기
+        if: failure() && steps.check.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          {
+            echo "@$OWNER 오늘 점검에서 안 되는 것이 있어요."
+            echo; cat result.txt; echo
+            echo "짧은 링크와 참석 명단이 함께 안 되면 Supabase가 일시 중지됐을 가능성이 커요. Supabase에서 프로젝트를 열고 Resume project를 누르면 됩니다."
+          } > body.md
+          N=$(gh issue list --state open --limit 100 --json number,title --jq 'map(select(.title|startswith("[자동 점검]")))[0].number // empty')
+          if [ -z "$N" ]; then gh issue create --title "[자동 점검] 게임초대장 링크가 안 열려요" --body-file body.md; fi
+      - name: 다시 되면 이슈 닫기
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          N=$(gh issue list --state open --limit 100 --json number,title --jq 'map(select(.title|startswith("[자동 점검]")))[0].number // empty')
+          if [ -n "$N" ]; then gh issue close "$N" --comment "다시 정상이에요."; fi
